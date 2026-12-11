@@ -1,5 +1,5 @@
 // Uzamsal düşünme: döndürme, ayna, kâğıt katlama, küp sayma, küp açınımı.
-import { svg, sekil, yazi, kutu, metin, INK, GRI, sayiSecenek } from "./ortak.mjs";
+import { svg, sekil, yazi, kutu, metin, INK, GRI, sayiSecenek, durum } from "./ortak.mjs";
 
 /* ---------- parçalar (çok kareli şekiller) ---------- */
 const norm = (c) => {
@@ -69,9 +69,16 @@ export function tasinmis(r, p) {
 export function dondurme(r, z) {
   for (;;) {
     const s = dondurmeDene(r, z);
-    if (new Set([s.dogru.k, ...s.yanlis.map((y) => y.k)]).size === 4) return s;
+    if (new Set([s.dogru.k, ...s.yanlis.map((y) => y.k)]).size !== 4) continue;
+    // ikinci paket: iki şık yalnız döndürülmüş kopya olmasın
+    if (durum.yeni && new Set([s.dogru.k, ...s.yanlis.map((y) => y.k)].map(donusSinifi)).size !== 4) continue;
+    return s;
   }
 }
+export const donusSinifi = (k) => {
+  const c = k.split(";").map((p) => p.split(".").map(Number));
+  return [0, 1, 2, 3].map((i) => anahtar(donusum(c, i))).sort()[0];
+};
 function dondurmeDene(r, z) {
   const p = rastgeleParca(r, z === 1 ? 5 : 6, z === 1 ? 0 : z === 2 ? 1 : 2);
   const rot = r.int(1, 3);
@@ -125,6 +132,8 @@ export function ayna(r, z) {
       [aynaV(aynaH(c, n), n), "Bu, şeklin yarım tur dönmüş hâli. Ayna böyle yapmaz."],
     ];
     if (new Set([aKey(dogru), ...adaylar.map((a) => aKey(a[0]))]).size !== 4) continue;
+    // ikinci paket: şıklar yalnız kaymış kopya olmasın, biçimleri de birbirinden farklı olsun
+    if (durum.yeni && new Set([dogru, ...adaylar.map((a) => a[0])].map((d) => anahtar(d.map(([x, y, t]) => [x, y, t])))).size !== 4) continue;
     const sec = (d) => ({ h: svg(n * 30 + 4, n * 30 + 4, desen(d, n, 30)), k: aKey(d) });
     const B = n * 42;
     return {

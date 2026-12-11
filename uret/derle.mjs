@@ -1,14 +1,17 @@
 // Ortak derleyici: tip listesi + zorluk dağılımından sınavları üretip sorular.js yazar.
 import { writeFileSync } from "node:fs";
-import { rng } from "./ortak.mjs";
+import { rng, durum } from "./ortak.mjs";
 
 const soruKimligi = (s) => [s.soru, s.sekil, s.ezber?.h, s.dogru.k, s.sekil || s.ezber ? "" : s.yanlis.map((y) => y.k).sort()].join("§");
 
-export function derle({ tipler, dagilim, sozelListe, sozelUret, tohum, alistirma, cikti }) {
+export function derle({ tipler, dagilim, sozelListe, sozelUret, sozelEski = sozelListe.length, yeniSinavBas = dagilim.length, tohum, alistirma, cikti }) {
   const sayi = Object.values(tipler).reduce((t, v) => t + v[3], 0);
   const gorulen = new Set();
-  const sozelHavuz = [1, 2, 3].map((z) => sozelListe.map((s, i) => (s[0] === z ? i : -1)).filter((i) => i >= 0));
-  const kullanim = [0, 0, 0];
+  let sozelHavuz, kullanim;
+  const havuzKur = (yeni) => {
+    sozelHavuz = [1, 2, 3].map((z) => sozelListe.map((s, i) => (s[0] === z && (i >= sozelEski) === yeni ? i : -1)).filter((i) => i >= 0));
+    kullanim = [0, 0, 0];
+  };
 
   /** Sınav için her tipin zorluk listesini dağılıma uyacak şekilde yayar. */
   const zorluklar = (r, no) => {
@@ -27,6 +30,8 @@ export function derle({ tipler, dagilim, sozelListe, sozelUret, tohum, alistirma
   };
 
   const sinavlar = dagilim.map((_, no) => {
+    if (no === 0 || no === yeniSinavBas) havuzKur(no >= yeniSinavBas);
+    durum.yeni = no >= yeniSinavBas;
     const r = rng(tohum(no));
     const sorular = [];
     let mantikNo = 0;

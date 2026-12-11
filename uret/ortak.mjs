@@ -22,6 +22,8 @@ export function rng(seed) {
   return r;
 }
 
+// ikinci paket sınavlarında (yeni=true) üreticiler daha geniş parametre aralığı kullanır; eski sınavlar aynı kalır
+export const durum = { yeni: false };
 export const INK = "#1f2937";
 export const GRI = "#9ca3af";
 const RENK = { bos: "#ffffff", dolu: INK, gri: GRI, kirmizi: "#ef4444", mavi: "#3b82f6", sari: "#facc15", yesil: "#22c55e" };

@@ -66,13 +66,48 @@ export const SOZEL = [
     ["Cümle yalnız sepettekileri anlatıyor.", "Sepettekilerin hepsi sarı olduğuna göre içinde kırmızı meyve olamaz."]],
   [3, "METRE – SANTİMETRE ilişkisi hangisinde var?", "saat – dakika", ["kilo – terazi", "saat – akrep", "litre – süt"],
     ["Metre büyük ölçü, santimetre onun küçük parçasıdır.", "Saat büyük ölçü, dakika onun küçük parçasıdır."]],
+  // ---- ikinci paket (sınav 7-11) ----
+  [1, "Hangisi diğerlerinden farklıdır?", "masa", ["kırmızı", "mavi", "yeşil"],
+    ["Kırmızı, mavi ve yeşil renk adıdır.", "Masa ise bir eşyadır."]],
+  [1, "GECE – GÜNDÜZ ilişkisi hangisinde var?", "sıcak – soğuk", ["masa – sandalye", "elma – meyve", "su – bardak"],
+    ["Gece ile gündüz zıt anlamlıdır.", "Sıcak ile soğuk da zıt anlamlıdır."]],
+  [1, "DOKTOR – HASTA gibi: ÖĞRETMEN – ?", "öğrenci", ["okul", "kitap", "tahta"],
+    ["Doktor hastayı tedavi eder.", "Öğretmen de öğrenciye ders anlatır."]],
+  [1, "ARABA – YOL gibi: TREN – ?", "ray", ["istasyon", "vagon", "bilet"],
+    ["Araba yolda gider.", "Tren de rayda gider."]],
+  [1, "GÖZLÜK – GÖZ gibi: KULAKLIK – ?", "kulak", ["müzik", "saç", "tel"],
+    ["Gözlük göze takılır.", "Kulaklık da kulağa takılır."]],
+  [2, "ÖĞRENCİ – OKUL gibi: HASTA – ?", "hastane", ["ilaç", "doktor", "yatak"],
+    ["Öğrenci okulda bulunur ve orada öğrenir.", "Hasta da hastanede bulunur ve orada tedavi olur."]],
+  [2, "Hangisi diğerlerinden farklıdır?", "fındık", ["kayısı", "şeftali", "erik"],
+    ["Kayısı, şeftali ve erik yumuşak, sulu meyvedir.", "Fındık ise sert kabuklu bir kuruyemiştir."]],
+  [2, "MARANGOZ – AHŞAP gibi: TERZİ – ?", "kumaş", ["makas", "iğne", "ütü"],
+    ["Marangoz ahşabı işleyerek eşya yapar.", "Terzi de kumaşı işleyerek giysi yapar. Makas, iğne ve ütü ise araçtır."]],
+  [2, "Hangisi diğerlerinden farklıdır?", "kaplumbağa", ["serçe", "baykuş", "güvercin"],
+    ["Serçe, baykuş ve güvercin kuştur.", "Kaplumbağa ise sürüngendir."]],
+  [2, "ON – YÜZ ilişkisi gibi: YÜZ – ?", "bin", ["iki yüz", "elli", "milyon"],
+    ["Yüz, onun 10 katıdır.", "Bin de yüzün 10 katıdır."]],
+  [2, "DÜN – BUGÜN – YARIN gibi: GEÇMİŞ – ŞİMDİ – ?", "gelecek", ["hafta", "saat", "yıl"],
+    ["Dün geçmişte kaldı, bugün şimdi, yarın ise henüz gelmedi.", "Bu üç zaman sırasıyla geçmiş, şimdi ve gelecektir."]],
+  [3, "“Bütün çiçekler bitkidir. Gül bir çiçektir.” Buna göre hangisi kesin doğrudur?", "Gül bir bitkidir.", ["Bütün bitkiler çiçektir.", "Gül güzel kokar.", "Gül kırmızıdır."],
+    ["Her çiçek bitkidir ve gül bir çiçektir. Demek ki gül de bir bitkidir.", "Gülün kokusu ya da rengi hakkında bilgi yok. Bütün bitkilerin çiçek olduğu da söylenmedi."]],
+  [3, "“Yağmur yağarsa Ece şemsiye alır. Bugün yağmur yağdı.” Buna göre hangisi kesin doğrudur?", "Ece şemsiye aldı.", ["Ece okula gitmedi.", "Ece ıslandı.", "Ece evde kaldı."],
+    ["Kural şu: yağmur yağarsa Ece şemsiye alır.", "Bugün yağmur yağdığına göre Ece şemsiye almıştır. Diğerleri hakkında bilgi yok."]],
+  [3, "“Mert, Kerem'den büyük. Kerem, Duru'dan büyük. Duru, Aras'tan büyük.” En küçük kim?", "Aras", ["Duru", "Kerem", "Mert"],
+    ["Büyükten küçüğe sırala: Mert, Kerem, Duru, Aras.", "En sonda Aras var. En küçük odur."]],
+  [3, "ÇEKİÇ – ÇİVİ gibi: MAKAS – ?", "kâğıt", ["terzi", "kesmek", "bıçak"],
+    ["Çekiç, çiviye vurmak için kullanılır. Araç ile üzerinde çalıştığı şey eşleşiyor.", "Makas da kâğıdı ya da kumaşı keser. Terzi kişidir, kesmek ise yapılan iştir."]],
+  [3, "Hangisi diğerlerinden farklıdır?", "15", ["8", "12", "20"],
+    ["8, 12 ve 20 çift sayıdır ve üçü de 4'ün katıdır.", "15 ise tek sayıdır."]],
+  [3, "“Ece, Mert'ten önce geldi. Aras, Ece'den önce geldi.” Kim en son geldi?", "Mert", ["Ece", "Aras", "bilinmez"],
+    ["Geliş sırası: önce Aras, sonra Ece, sonra Mert.", "En son gelen Mert."]],
 ];
 
 import { metin } from "./ortak.mjs";
 export function sozel(r, i) {
   const [, soru, d, y, ac] = SOZEL[i];
   const not = soru.startsWith("Hangisi diğer") ? "Üç tanesinin ortak yanını bul. Ona uymayan hangisi?"
-    : soru.startsWith("“") ? "Cümlelerde yazmayan bir şeyi eklemiş olabilirsin."
+    : soru.startsWith("“") ? "Cümlelerde olmayan bir bilgiyi eklemiş olabilirsin."
     : "Önce verilen sözcükler arasındaki bağı bir cümleyle söyle, sonra bu şıkta dene.";
   return {
     soru, sekil: "",

@@ -26,13 +26,16 @@ const TIPLER = {
   dikkat: ["Dikkat", "dikkat", dikkat, 1],
 };
 // her sınavda zorluk dağılımı [orta, zor, çok zor]
-const DAGILIM = [[20, 16, 9], [18, 16, 11], [16, 16, 13], [14, 16, 15], [12, 16, 17], [10, 16, 19]];
+const DAGILIM = [[20, 16, 9], [18, 16, 11], [16, 16, 13], [14, 16, 15], [12, 16, 17], [10, 16, 19],
+  [14, 16, 15], [12, 16, 17], [10, 16, 19], [10, 16, 19], [8, 16, 21]]; // 7-11: ikinci paket
 
 derle({
   tipler: TIPLER,
   dagilim: DAGILIM,
   sozelListe: SOZEL,
   sozelUret: sozel,
+  sozelEski: 31, // ilk 6 sınav yalnız ilk 31 sözel sorudan çeker; sonrası yeni paket için
+  yeniSinavBas: 6,
   tohum: (no) => 2027 * 31 + no * 977,
   alistirma: [matris, dondurme, sayiOruntu],
   cikti: "../docs/duru/sorular.js",

@@ -337,7 +337,7 @@ export function dikkat(r, z) {
       sekil: svg(n * 44 + 4, n * 44 + 4, g, "buyuk"),
       ...sayiSecenek(r, say, r.shuffle([[say - 1, "Bir tanesini atlamışsın."], [say + 1, "Birini iki kez saymışsın."], [say + 2, "Benzeyen başka bir üçgeni de saymış olabilirsin."], [say - 2, "İki tanesini atlamışsın."]])),
       ac: [
-        "Karışık sayma, satır satır git ve parmağınla takip et.",
+        "Karıştırmadan say, satır satır git ve parmağınla takip et.",
         `Satırlarda sırayla ${satirlar.join(", ")} tane var.`,
         `Toplarsak ${say} eder. Cevap {S} şıkkı.`,
       ],

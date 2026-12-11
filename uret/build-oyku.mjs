@@ -19,7 +19,8 @@ const TIPLER = {
   kup: ["Küp sayma", "uzam", kupK, 2],
   dikkat: ["Dikkat", "dikkat", dikkatK, 1],
 };
-const DAGILIM = [[20, 14, 6], [18, 14, 8], [15, 15, 10], [13, 15, 12], [10, 15, 15]];
+const DAGILIM = [[20, 14, 6], [18, 14, 8], [15, 15, 10], [13, 15, 12], [10, 15, 15],
+  [16, 14, 10], [14, 14, 12], [12, 14, 14], [10, 15, 15], [8, 16, 16]]; // 6-10: ikinci paket
 
 // [zorluk, soru, doğru, [yanlışlar], [anlatım]] ; şık = "resim sözcük"
 const SOZEL = [
@@ -47,6 +48,31 @@ const SOZEL = [
   [3, "Hangisi hem canlıdır hem de uçar?", "🦋 kelebek", ["✈️ uçak", "🎈 balon", "🐟 balık"], ["Uçak ve balon uçar ama canlı değildir.", "Balık canlıdır ama uçmaz.", "Kelebek hem canlıdır hem uçar."]],
   [3, "Ali, Ece'den büyük. Ece, Can'dan büyük. En büyük kim?", "👦 Ali", ["👧 Ece", "🧒 Can", "❓ bilemeyiz"], ["Ali, Ece'den büyük.", "Ece de Can'dan büyük. Demek ki en büyük Ali."]],
   [3, "Bütün kediler hayvandır. Pamuk bir kedi. Pamuk nedir?", "🐾 hayvan", ["🧸 oyuncak", "🌱 bitki", "🛏️ eşya"], ["Pamuk bir kedi.", "Bütün kediler hayvandır. Öyleyse Pamuk da hayvandır."]],
+  // ---- ikinci paket (sınav 6-10) ----
+  [1, "Hangisi farklı?", "🎩 şapka", ["🍕 pizza", "🍔 hamburger", "🍟 patates"], ["Pizza, hamburger ve patates yiyecektir.", "Şapka ise giyilir."]],
+  [1, "Hangisi farklı?", "🌹 gül", ["🐕 köpek", "🐈 kedi", "🐎 at"], ["Köpek, kedi ve at hayvandır.", "Gül ise bir bitkidir."]],
+  [1, "🐶 Köpek havlar. 🐱 Kedi ne yapar?", "😺 miyavlar", ["🐶 havlar", "🐮 böğürür", "🐦 öter"], ["Köpek havlar.", "Kedi de miyavlar."]],
+  [1, "🍎 Elma bir meyve. 🥕 Havuç nedir?", "🥦 sebze", ["🍌 meyve", "🥛 içecek", "🍰 tatlı"], ["Elma meyvedir.", "Havuç ise toprakta yetişen bir sebzedir."]],
+  [1, "Sabah uyanmak için hangisini kullanırız?", "⏰ çalar saat", ["🧴 sabun", "🥄 kaşık", "📖 kitap"], ["Çalar saat bizi uyandırır."]],
+  [1, "🚦 Kırmızı ışıkta ne yaparız?", "✋ dururuz", ["🏃 koşarız", "🚗 hızlanırız", "🎵 şarkı söyleriz"], ["Kırmızı ışık, dur demektir.", "Güvenli olmak için dururuz."]],
+  [1, "Hangisi farklı?", "🧸 oyuncak ayı", ["🍫 çikolata", "🍬 şeker", "🍪 kurabiye"], ["Çikolata, şeker ve kurabiye yenir.", "Oyuncak ayı ise yenmez, onunla oynanır."]],
+  [2, "✋ El tutar. 🦶 Ayak ne yapar?", "🏃 yürür", ["🎵 duyar", "👀 görür", "🤝 tutar"], ["El tutmaya yarar.", "Ayak da yürümeye yarar."]],
+  [2, "Hangisi farklı?", "🥛 süt", ["🍎 elma", "🍌 muz", "🍇 üzüm"], ["Elma, muz ve üzüm meyvedir.", "Süt ise içilir."]],
+  [2, "🐄 İnek ahırda yaşar. 🐟 Balık nerede yaşar?", "💧 suda", ["🌳 ağaçta", "🏠 evde", "⛰️ dağda"], ["İnek ahırda yaşar.", "Balık da suda yaşar."]],
+  [2, "Elimizi yıkamak için hangisini kullanırız?", "🧼 sabun", ["🍴 çatal", "📖 kitap", "👟 ayakkabı"], ["Sabunla elimizi yıkarız."]],
+  [2, "Hangisi uçamaz?", "🐘 fil", ["🦅 kartal", "🦋 kelebek", "🐝 arı"], ["Kartal, kelebek ve arı uçar.", "Fil ise uçamaz."]],
+  [2, "🕐 Saate bakarak neyi öğreniriz?", "⏰ zamanı", ["🌡️ sıcaklığı", "⚖️ ağırlığı", "📏 boyu"], ["Saat zamanı gösterir.", "Sıcaklığı termometre, ağırlığı tartı, boyu cetvel gösterir."]],
+  [2, "Hangisi farklı?", "🚌 otobüs", ["🐎 at", "🐪 deve", "🐘 fil"], ["At, deve ve fil hayvandır.", "Otobüs ise bir taşıttır."]],
+  [2, "Kapıyı açmak için hangisini kullanırız?", "🔑 anahtar", ["🥄 kaşık", "✂️ makas", "🧦 çorap"], ["Kapıyı anahtarla açarız."]],
+  [2, "🍎🍎🍎🍎🍎 5 elma var. 2 tanesini yedik. Kaç elma kaldı?", "🍎 3", ["🍎 2", "🍎 5", "🍎 7"], ["5 elmadan 2 tanesi gitti.", "5 eksi 2, 3 eder."]],
+  [3, "Hangisi farklı?", "🐍 yılan", ["🐱 kedi", "🐶 köpek", "🐴 at"], ["Kedi, köpek ve atın dört ayağı var.", "Yılanın ayağı yok."]],
+  [3, "🌰 Tohum, 🌳 ağaç. 🥚 Yumurta, sonra ne olur?", "🐣 civciv", ["🥛 süt", "🍞 ekmek", "🐮 inek"], ["Tohumdan ağaç çıkar.", "Yumurtadan da civciv çıkar."]],
+  [3, "🐝 Arı bal yapar. 🐄 İnek süt verir. 🐔 Tavuk ne verir?", "🥚 yumurta", ["🍞 ekmek", "🍯 bal", "🧀 peynir"], ["Arı bal, inek süt verir.", "Tavuk da yumurta verir."]],
+  [3, "Ayşe, Zeynep'ten uzun. Zeynep, Defne'den uzun. En kısa kim?", "👧 Defne", ["👧 Ayşe", "👧 Zeynep", "❓ bilemeyiz"], ["Uzundan kısaya sırala: Ayşe, Zeynep, Defne.", "En sonda Defne var. En kısa odur."]],
+  [3, "Hangisi farklı?", "🚲 bisiklet", ["🐟 balık", "🐦 kuş", "🐕 köpek"], ["Balık, kuş ve köpek canlıdır.", "Bisiklet ise canlı değildir."]],
+  [3, "🌰 Tohum, 🌱 filiz, sonra ne olur?", "🌳 ağaç", ["🏠 ev", "🐛 kurt", "⛰️ dağ"], ["Tohumdan filiz çıkar.", "Filiz büyüyünce ağaç olur."]],
+  [3, "🏁 Ali, Ece'den önce bitirdi. Ece, Can'dan önce bitirdi. Kim en son bitirdi?", "👦 Can", ["👦 Ali", "👧 Ece", "❓ bilemeyiz"], ["Bitirme sırası: önce Ali, sonra Ece, sonra Can.", "En son Can bitirdi."]],
+  [3, "Hangisi farklı?", "🔢 5", ["🔢 2", "🔢 4", "🔢 6"], ["2, 4 ve 6 çift sayıdır.", "5 ise tek sayıdır."]],
 ];
 
 const sik = (v) => {
@@ -64,6 +90,8 @@ derle({
   dagilim: DAGILIM,
   sozelListe: SOZEL,
   sozelUret: sozelK,
+  sozelEski: 24, // ilk 5 sınav yalnız ilk 24 sözel sorudan çeker
+  yeniSinavBas: 5,
   tohum: (no) => 7001 + no * 613,
   alistirma: [matrisK, golgeK, sayK],
   cikti: "../docs/oyku/sorular.js",

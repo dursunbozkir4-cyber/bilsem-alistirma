@@ -2,7 +2,7 @@
 import { readFileSync, existsSync, statSync } from "node:fs";
 
 const ad = process.argv[2];
-const SINAV_SAYISI = { duru: 6, oyku: 5 }[ad];
+const SINAV_SAYISI = { duru: 11, oyku: 10 }[ad];
 if (!SINAV_SAYISI) throw new Error("kullanım: node uret/dogrula.mjs duru|oyku");
 const kok = new URL(`../docs/${ad}/`, import.meta.url);
 const ham = readFileSync(new URL("sorular.js", kok), "utf8");

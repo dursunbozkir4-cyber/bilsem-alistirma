@@ -1,7 +1,7 @@
 // 1. sınıf (6-7 yaş) soru üreticileri: az yazı, bol resim.
-import { svg, sekil, yazi, kutu, metin, INK, SEKIL_AD, sayiSecenek } from "./ortak.mjs";
+import { svg, sekil, yazi, kutu, metin, INK, SEKIL_AD, sayiSecenek, durum } from "./ortak.mjs";
 import { matris, farkli, dikkat, matrisCiz, secHucre } from "./sekil.mjs";
-import { rastgeleParca, donusum, anahtar, parcaCiz, tasinmis, yapi, ayna } from "./uzay.mjs";
+import { rastgeleParca, donusum, anahtar, parcaCiz, tasinmis, yapi, ayna, donusSinifi } from "./uzay.mjs";
 import { dortlu, tasi } from "./hafiza.mjs";
 
 const SEKILLER = ["daire", "kare", "ucgen", "yildiz"];
@@ -130,20 +130,22 @@ export function farkliK(r, z) {
 const NOTLAR = ["Bu, aynadaki gibi ters olmuş.", "Burada bir kare başka yerde duruyor.", "Hem aynadaki gibi ters hem de bir karesi başka yerde."];
 const govde = (c) => c.map(([x, y]) => [x, y, 0]);
 const golgeCiz = (c) => parcaCiz(govde(c)).replaceAll('fill="#bfdbfe"', 'fill="#374151"').replaceAll(`stroke="${INK}"`, 'stroke="#6b7280"');
-const renkliCiz = (c, b) => {
-  let i = 0;
+const renkliCiz = (c, b, kayma = 0) => {
+  let i = kayma;
   return parcaCiz(govde(c), b).replace(/fill="#bfdbfe"/g, () => `fill="${["#ef4444", "#facc15", "#22c55e", "#3b82f6"][i++ % 4]}"`);
 };
 
 export function golgeK(r, z) {
   for (;;) {
-    const p = rastgeleParca(r, z === 1 ? 4 : z === 2 ? 5 : 6);
+    // ikinci paket: renk sırası da değişir, kolay soruda 4 ya da 5 kare (eski sınavlar aynı kalır)
+    const kayma = durum.yeni ? r.int(0, 3) : 0;
+    const p = rastgeleParca(r, z === 1 ? (durum.yeni && r() < 0.5 ? 5 : 4) : z === 2 ? 5 : 6);
     const q = tasinmis(r, p);
     const adaylar = [donusum(p, 4), q, donusum(q, 4)];
     if (new Set([p, ...adaylar].map(anahtar)).size !== 4) continue;
     return {
       soru: "Bu şeklin gölgesi hangisi?",
-      sekil: renkliCiz(p, 34),
+      sekil: renkliCiz(p, 34, kayma),
       dogru: { h: golgeCiz(p), k: anahtar(p) },
       yanlis: adaylar.map((c, i) => ({ h: golgeCiz(c), k: anahtar(c), n: NOTLAR[i] })),
       ac: ["Gölge koyu renktir ama biçimi aynı kalır.", "Kareleri tek tek karşılaştır: hangi tarafta kaç kare var?", "Aynı biçim {S} şıkkında."],
@@ -159,6 +161,7 @@ export function dondurmeK(r, z) {
     const dogru = donusum(p, don);
     const adaylar = [donusum(p, r.int(4, 7)), donusum(q, r.int(0, 3)), donusum(q, r.int(4, 7))];
     if (new Set([dogru, ...adaylar].map(anahtar)).size !== 4) continue;
+    if (durum.yeni && new Set([dogru, ...adaylar].map((c) => donusSinifi(anahtar(c)))).size !== 4) continue;
     const sec = (c) => ({ h: parcaCiz(c), k: anahtar(c) });
     const aci = { 1: "sağa doğru çeyrek tur", 2: "yarım tur", 3: "sola doğru çeyrek tur" }[don];
     return {
@@ -194,7 +197,7 @@ export function sayK(r, z) {
     d = r.int(6, 10);
     ogeler = [...dolu(d, () => [r.pick([s1, s2, s3]), c1]), ...dolu(r.int(6, 8), () => [r.pick([s1, s2, s3]), r.pick(RENKLER.filter((c) => c !== c1))])];
     soru = `Kaç tane <b>${RENK_AD[c1]}</b> şekil var?`;
-    ac = [`Şekline bakma, yalnız ${RENK_AD[c1]} olanları say.`, `Toplam ${d} tane.`];
+    ac = [`Şekle bakma, yalnız ${RENK_AD[c1]} olanları say.`, `Toplam ${d} tane.`];
   } else {
     const a = r.int(7, 9), fark = r.int(2, 4), b = a - fark;
     d = fark;
@@ -250,21 +253,21 @@ export function teraziK(r, z) {
   let eq, sol, d, ac;
   if (z === 1) {
     const [x, X] = r.pick([["k", "kare"], ["t", "üçgen"]]);
-    const a = r.int(2, 4), n = r.int(2, 4);
+    const a = r.int(2, durum.yeni ? 5 : 4), n = r.int(2, 4);
     eq = [[x, b(a)]];
     sol = x.repeat(n);
     d = a * n;
-    ac = [`Bir ${X}, ${a} top kadar ağır.`, `${n} ${X} için ${a} topu ${n} kez say: ${Array(n).fill(a).join(" artı ")}, ${d} eder.`];
+    ac = [`Bir ${X}, ${a} top kadar ağır.`, `${n} ${X} var. Her biri ${a} top: ${Array(n).fill(a).join(" artı ")}, toplam ${d} top.`];
   } else if (z === 2) {
-    const a = r.int(2, 4), e = r.int(1, 3);
+    const a = r.int(2, durum.yeni ? 5 : 4), e = r.int(1, durum.yeni ? 4 : 3);
     eq = [["t", b(a)], ["k", "t" + b(e)]];
     sol = "kt";
     d = 2 * a + e;
     ac = [`Bir üçgen, ${a} top kadar ağır.`, `Bir kare, bir üçgen ile ${e} topun toplamı kadar ağır. Yani ${a + e} top.`, `Kare ve üçgen birlikte ${a + e} artı ${a}, ${d} top eder.`];
   } else {
-    const a = r.int(2, 4), m = r.pick([1, 2]);
+    const a = r.int(2, durum.yeni ? 5 : 4), m = r.pick(durum.yeni ? [1, 2, 3] : [1, 2]);
     eq = [["t", b(a)], ["k", "tt"]];
-    sol = m === 1 ? "kt" : "kkt";
+    sol = "k".repeat(m) + "t";
     d = m * 2 * a + a;
     ac = [`Bir üçgen, ${a} top kadar ağır.`, `Bir kare, iki üçgen kadar ağır. Yani ${2 * a} top.`, `Soruda ${m} kare ve 1 üçgen var: toplam ${d} top.`];
   }

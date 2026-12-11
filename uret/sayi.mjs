@@ -1,5 +1,5 @@
 // Sayısal düşünme ve mantık: sayı örüntüsü, sayı-şekil, terazi, şifreleme, mantık.
-import { svg, sekil, yazi, kutu, metin, INK, sayiSecenek, permutasyon } from "./ortak.mjs";
+import { svg, sekil, yazi, kutu, metin, INK, sayiSecenek, permutasyon, durum } from "./ortak.mjs";
 
 /* ---------- SAYI ÖRÜNTÜSÜ ---------- */
 const dizi = (n, ilk, f) => {
@@ -151,13 +151,13 @@ const tek = (c, n) => c.repeat(n);
 export function teraziSoru(r, z) {
   let eq, soruSol, d, ac, deger;
   if (z === 1) {
-    const a = r.int(2, 4), k = r.int(1, 3), b = a + k;
+    const a = r.int(2, durum.yeni ? 5 : 4), k = r.int(1, durum.yeni ? 4 : 3), b = a + k;
     deger = { t: a, k: b };
     eq = [["t", tek("b", a)], ["k", "t" + tek("b", k)]];
     soruSol = "kt"; d = a + b;
-    ac = [`Birinci teraziye göre bir üçgen ${a} top eder.`, `İkinci teraziye göre bir kare, bir üçgen ve ${k} top kadardır. Yani ${b} top.`, `Kare ile üçgen birlikte ${b} artı ${a}, yani ${d} top eder.`];
+    ac = [`Birinci teraziye göre bir üçgen ${a} top eder.`, `İkinci teraziye göre kare, bir üçgen ile ${k} topa eşittir. Yani bir kare ${b} top.`, `Kare ile üçgen birlikte ${b} artı ${a}, yani ${d} top eder.`];
   } else if (z === 2) {
-    const e = r.int(1, 2), a = r.int(e + 2, 5), b = 2 * a - e;
+    const e = r.int(1, durum.yeni ? 3 : 2), a = r.int(e + 2, durum.yeni ? e + 4 : 5), b = 2 * a - e;
     const iki = r() < 0.5; // soruda iki kare mi, iki üçgen mi
     deger = { t: a, k: b };
     eq = [["k" + tek("b", e), "tt"], ["kk", tek("t", 2) + tek("b", 2 * b - 2 * a)]];
